@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """
-Create comprehensive Excel dashboard with visualizations
-for Nigeria Unemployment vs Housing Prices Analysis
+Create the Excel dashboard for the synthetic
+Nigeria Unemployment vs Housing Prices Analysis
 """
+
+from pathlib import Path
 
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.chart import (
-    LineChart, BarChart, ScatterChart, PieChart, 
+    LineChart, BarChart, ScatterChart,
     Reference, Series
 )
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-from openpyxl.utils.dataframe import dataframe_to_rows
+from openpyxl.styles import Font, PatternFill, Alignment
+
+HERE = Path(__file__).resolve().parent
 
 def create_dashboard():
-    """Create comprehensive Excel dashboard with visualizations"""
+    """Create the Excel dashboard with visualizations"""
     
     print("=" * 80)
     print("CREATING EXCEL DASHBOARD WITH VISUALIZATIONS")
@@ -22,11 +25,8 @@ def create_dashboard():
     
     # Load data
     print("\nLoading data...")
-    main_data = pd.read_csv('nigeria_unemployment_housing_data.csv')
-    yearly_data = pd.read_csv('yearly_summary_by_city.csv')
-    regional_data = pd.read_csv('regional_summary.csv')
-    property_data = pd.read_csv('property_type_analysis.csv')
-    correlation_data = pd.read_csv('correlation_analysis.csv')
+    main_data = pd.read_csv(HERE / 'nigeria_unemployment_housing_data.csv')
+    correlation_data = pd.read_csv(HERE / 'correlation_analysis.csv')
     
     # Create workbook
     wb = Workbook()
@@ -37,19 +37,21 @@ def create_dashboard():
     header_font = Font(bold=True, color="FFFFFF", size=11)
     title_font = Font(bold=True, size=14)
     currency_format = '"₦"#,##0'
-    percent_format = '0.00"%"'
     
     # ==================== SHEET 1: DASHBOARD ====================
     print("\nCreating Dashboard sheet...")
     ws_dash = wb.create_sheet("Dashboard", 0)
     
     # Title
-    ws_dash['A1'] = "NIGERIA UNEMPLOYMENT VS HOUSING PRICES ANALYSIS (2015-2024)"
+    ws_dash['A1'] = "NIGERIA UNEMPLOYMENT VS HOUSING PRICES (2015-2024), SYNTHETIC DATA"
     ws_dash['A1'].font = Font(bold=True, size=16, color="FFFFFF")
     ws_dash['A1'].fill = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
     ws_dash.merge_cells('A1:H1')
     ws_dash['A1'].alignment = Alignment(horizontal='center', vertical='center')
     ws_dash.row_dimensions[1].height = 30
+    
+    ws_dash['A2'] = "All figures are made up by generate_dummy_data.py. They are not real Nigerian figures."
+    ws_dash['A2'].font = Font(italic=True, color="C00000")
     
     # Key Metrics
     ws_dash['A3'] = "KEY METRICS"
@@ -80,12 +82,12 @@ def create_dashboard():
     ws_dash.column_dimensions['B'].width = 25
     
     # Add note about charts
-    ws_dash['A12'] = "📊 VISUALIZATIONS"
+    ws_dash['A12'] = "CHARTS"
     ws_dash['A12'].font = title_font
     ws_dash['A13'] = "See individual sheets for detailed charts:"
     ws_dash['A14'] = "• Trends Over Time - Line charts showing 10-year trends"
     ws_dash['A15'] = "• City Comparison - Bar charts comparing cities"
-    ws_dash['A16'] = "• Correlation Analysis - Scatter plot showing relationship"
+    ws_dash['A16'] = "• Correlation Analysis - Scatter plot, and why the overall trend misleads"
     ws_dash['A17'] = "• Regional Analysis - Regional breakdown"
     ws_dash['A18'] = "• Property Types - Property type comparison"
     
@@ -136,6 +138,9 @@ def create_dashboard():
     chart1.set_categories(cats1)
     chart1.style = 12
     
+    chart1.legend = None
+    chart1.x_axis.delete = False
+    chart1.y_axis.delete = False
     ws_trends.add_chart(chart1, "F3")
     
     # Chart 2: Housing Price Over Time (Line)
@@ -152,6 +157,9 @@ def create_dashboard():
     chart2.set_categories(cats2)
     chart2.style = 11
     
+    chart2.legend = None
+    chart2.x_axis.delete = False
+    chart2.y_axis.delete = False
     ws_trends.add_chart(chart2, "F23")
     
     # Column widths
@@ -206,6 +214,9 @@ def create_dashboard():
     chart3.set_categories(cats3)
     chart3.style = 26
     
+    chart3.legend = None
+    chart3.x_axis.delete = False
+    chart3.y_axis.delete = False
     ws_city.add_chart(chart3, "F3")
     
     # Chart 2: Housing Price by City (Bar)
@@ -222,6 +233,9 @@ def create_dashboard():
     chart4.set_categories(cats4)
     chart4.style = 11
     
+    chart4.legend = None
+    chart4.x_axis.delete = False
+    chart4.y_axis.delete = False
     ws_city.add_chart(chart4, "F23")
     
     ws_city.column_dimensions['A'].width = 18
@@ -248,7 +262,7 @@ def create_dashboard():
         cell.font = header_font
         cell.fill = header_fill
     
-    for idx, row in corr_data.head(40).iterrows():  # First 40 rows for chart
+    for idx, row in corr_data.iterrows():
         row_num = 4 + idx
         ws_corr.cell(row_num, 1).value = row['City']
         ws_corr.cell(row_num, 2).value = int(row['Year'])
@@ -265,19 +279,40 @@ def create_dashboard():
     chart5.height = 15
     chart5.width = 20
     
-    xvalues = Reference(ws_corr, min_col=3, min_row=4, max_row=43)
-    yvalues = Reference(ws_corr, min_col=4, min_row=4, max_row=43)
+    xvalues = Reference(ws_corr, min_col=3, min_row=4, max_row=83)
+    yvalues = Reference(ws_corr, min_col=4, min_row=4, max_row=83)
     series = Series(yvalues, xvalues, title="Data Points")
+    series.marker.symbol = "circle"
+    series.marker.size = 6
+    series.graphicalProperties.line.noFill = True
+    chart5.legend = None
     chart5.series.append(series)
     chart5.style = 13
     
+    chart5.x_axis.delete = False
+    chart5.y_axis.delete = False
     ws_corr.add_chart(chart5, "F3")
     
-    # Add correlation insight
-    ws_corr['A46'] = "KEY INSIGHT:"
-    ws_corr['A46'].font = Font(bold=True, size=12)
-    ws_corr['A47'] = "The scatter plot shows a NEGATIVE CORRELATION between unemployment and housing prices."
-    ws_corr['A48'] = "As unemployment increases, housing prices tend to decrease, indicating reduced demand."
+    # Correlation overall and inside each city
+    unemployment, price = 'Unemployment_Rate', 'Average_Housing_Price_Naira'
+    ws_corr['F35'] = "KEY POINT:"
+    ws_corr['F35'].font = Font(bold=True, size=12)
+    ws_corr['F36'] = "All cities together, prices fall as unemployment rises. Inside every city, they rise together."
+    ws_corr['F37'] = "Expensive cities start with lower unemployment, and that pulls the overall trend down (Simpson's paradox)."
+    ws_corr['F38'] = "Inside a city, prices and unemployment both grew over the years. Neither trend shows cause."
+    rows = [('Group', 'Correlation'),
+            ('All cities together', corr_data[unemployment].corr(corr_data[price]))]
+    rows += [(city, group[unemployment].corr(group[price]))
+             for city, group in corr_data.groupby('City')]
+    for row_num, (label, value) in enumerate(rows, start=40):
+        ws_corr.cell(row_num, 6).value = label
+        ws_corr.cell(row_num, 7).value = value
+        ws_corr.cell(row_num, 7).number_format = '0.00'
+        if row_num == 40:
+            for col in (6, 7):
+                ws_corr.cell(row_num, col).font = header_font
+                ws_corr.cell(row_num, col).fill = header_fill
+    ws_corr.column_dimensions['F'].width = 22
     
     ws_corr.column_dimensions['A'].width = 18
     ws_corr.column_dimensions['B'].width = 12
@@ -316,17 +351,22 @@ def create_dashboard():
         
         ws_region.cell(row_num, 3).number_format = currency_format
     
-    # Pie Chart: Regional Distribution
-    chart6 = PieChart()
-    chart6.title = "Housing Price Distribution by Region (2024)"
+    # Bar Chart: average price by region (averages do not add up to a whole)
+    chart6 = BarChart()
+    chart6.type = "col"
+    chart6.title = "Average Housing Price by Region (2024)"
+    chart6.y_axis.title = "Price (₦)"
+    chart6.legend = None
     chart6.height = 12
     chart6.width = 18
     
-    data6 = Reference(ws_region, min_col=3, min_row=3, max_row=7)
-    cats6 = Reference(ws_region, min_col=1, min_row=4, max_row=7)
+    data6 = Reference(ws_region, min_col=3, min_row=3, max_row=8)
+    cats6 = Reference(ws_region, min_col=1, min_row=4, max_row=8)
     chart6.add_data(data6, titles_from_data=True)
     chart6.set_categories(cats6)
     
+    chart6.x_axis.delete = False
+    chart6.y_axis.delete = False
     ws_region.add_chart(chart6, "F3")
     
     ws_region.column_dimensions['A'].width = 20
@@ -378,6 +418,9 @@ def create_dashboard():
     chart7.set_categories(cats7)
     chart7.style = 10
     
+    chart7.legend = None
+    chart7.x_axis.delete = False
+    chart7.y_axis.delete = False
     ws_prop.add_chart(chart7, "E3")
     
     ws_prop.column_dimensions['A'].width = 22
@@ -408,7 +451,7 @@ def create_dashboard():
     
     # Save workbook
     output_file = "Nigeria_Unemployment_Housing_Analysis.xlsx"
-    wb.save(output_file)
+    wb.save(HERE / output_file)
     
     print("\n" + "=" * 80)
     print("✓ EXCEL DASHBOARD CREATED SUCCESSFULLY!")
@@ -419,15 +462,14 @@ def create_dashboard():
     print("  2. Trends Over Time - Line charts (2015-2024)")
     print("  3. City Comparison - Bar charts comparing cities")
     print("  4. Correlation Analysis - Scatter plot")
-    print("  5. Regional Analysis - Pie chart by region")
+    print("  5. Regional Analysis - Bar chart by region")
     print("  6. Property Types - Bar chart by property type")
     print("  7. Raw Data - Sample data for reference")
     print("\nCharts included:")
     print("  ✓ 2 Line charts (unemployment & price trends)")
-    print("  ✓ 3 Bar charts (city comparison & property types)")
+    print("  ✓ 4 Bar charts (cities, regions, property types)")
     print("  ✓ 1 Scatter plot (correlation)")
-    print("  ✓ 1 Pie chart (regional distribution)")
-    print("\nTotal: 7 professional visualizations!")
+    print("\nTotal: 7 charts")
 
 if __name__ == "__main__":
     create_dashboard()

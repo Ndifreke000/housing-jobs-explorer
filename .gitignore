@@ -26,3 +26,7 @@ Thumbs.db
 # Temporary
 *.tmp
 *.bak
+
+# Office lock files
+.~lock.*
+.pytest_cache/

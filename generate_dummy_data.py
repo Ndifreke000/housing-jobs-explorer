@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
 """
-Generate realistic dummy data for Nigeria Unemployment vs Housing Prices Analysis
-Data covers 2015-2024 across major Nigerian cities
+Make the synthetic data for this project. None of it is real.
+
+The starting prices, starting unemployment and growth rates are invented numbers
+for eight Nigerian cities, 2015-2024. In the script one more point of unemployment
+lowers the price by about 1 percent, on top of steady yearly growth.
+
+Dates move in steps of 90 days, so 2015 holds five of them and every other year
+holds four. That makes 2015 transaction totals too high. It is kept because the
+published files and charts use this data.
 """
 
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 import random
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 def generate_nigeria_data():
-    """Generate comprehensive dummy data for Tableau analysis"""
+    """Generate the synthetic data and its summary tables"""
     
     print("=" * 80)
-    print("GENERATING NIGERIA UNEMPLOYMENT VS HOUSING PRICES DATA")
+    print("GENERATING SYNTHETIC UNEMPLOYMENT AND HOUSING DATA")
     print("=" * 80)
     
     # Nigerian cities and their characteristics
@@ -135,7 +145,7 @@ def generate_nigeria_data():
     
     # Save to CSV
     csv_file = 'nigeria_unemployment_housing_data.csv'
-    df.to_csv(csv_file, index=False)
+    df.to_csv(HERE / csv_file, index=False)
     print(f"\n✓ Generated {len(df)} records")
     print(f"✓ Saved to: {csv_file}")
     
@@ -179,7 +189,7 @@ def generate_nigeria_data():
         'Affordability_Index': 'mean'
     }).reset_index()
     
-    yearly_summary.to_csv('yearly_summary_by_city.csv', index=False)
+    yearly_summary.to_csv(HERE / 'yearly_summary_by_city.csv', index=False)
     print(f"\n✓ Created: yearly_summary_by_city.csv ({len(yearly_summary)} records)")
     
     # 2. Regional summary
@@ -190,7 +200,7 @@ def generate_nigeria_data():
         'Affordability_Index': 'mean'
     }).reset_index()
     
-    regional_summary.to_csv('regional_summary.csv', index=False)
+    regional_summary.to_csv(HERE / 'regional_summary.csv', index=False)
     print(f"✓ Created: regional_summary.csv ({len(regional_summary)} records)")
     
     # 3. Property type analysis
@@ -201,7 +211,7 @@ def generate_nigeria_data():
         'Price_per_SqM': 'mean'
     }).reset_index()
     
-    property_analysis.to_csv('property_type_analysis.csv', index=False)
+    property_analysis.to_csv(HERE / 'property_type_analysis.csv', index=False)
     print(f"✓ Created: property_type_analysis.csv ({len(property_analysis)} records)")
     
     # 4. Correlation data for scatter plots
@@ -212,7 +222,7 @@ def generate_nigeria_data():
         'Number_of_Transactions': 'sum'
     }).reset_index()
     
-    correlation_data.to_csv('correlation_analysis.csv', index=False)
+    correlation_data.to_csv(HERE / 'correlation_analysis.csv', index=False)
     print(f"✓ Created: correlation_analysis.csv ({len(correlation_data)} records)")
     
     print("\n" + "=" * 80)
@@ -225,9 +235,11 @@ def generate_nigeria_data():
     print("  4. property_type_analysis.csv (Property type breakdown)")
     print("  5. correlation_analysis.csv (Correlation analysis)")
 
-if __name__ == "__main__":
+def main():
     # Set random seed for reproducibility
     random.seed(42)
-    np.random.seed(42)
-    
     generate_nigeria_data()
+
+
+if __name__ == "__main__":
+    main()

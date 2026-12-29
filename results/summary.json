@@ -1,0 +1,87 @@
+{
+  "rows": 1640,
+  "city_years": 80,
+  "correlation_all_city_years": -0.54,
+  "correlation_all_rows": -0.48,
+  "correlation_between_city_averages": -0.85,
+  "correlation_within_city": {
+    "Abuja": 0.57,
+    "Benin City": 0.46,
+    "Enugu": 0.45,
+    "Ibadan": 0.43,
+    "Kaduna": 0.36,
+    "Kano": 0.37,
+    "Lagos": 0.58,
+    "Port Harcourt": 0.41
+  },
+  "controlled_effect_percent_per_point": -1.1,
+  "controlled_effect_standard_error": 0.2,
+  "unemployment_by_year": {
+    "2015": 10.4,
+    "2016": 11.3,
+    "2017": 12.0,
+    "2018": 12.8,
+    "2019": 13.7,
+    "2020": 14.5,
+    "2021": 14.4,
+    "2022": 14.0,
+    "2023": 13.8,
+    "2024": 13.4
+  },
+  "price_million_by_year": {
+    "2015": 26.5,
+    "2016": 23.6,
+    "2017": 29.4,
+    "2018": 30.5,
+    "2019": 32.4,
+    "2020": 27.0,
+    "2021": 35.6,
+    "2022": 38.0,
+    "2023": 46.1,
+    "2024": 49.2
+  },
+  "affordability_by_year": {
+    "2015": 9.4,
+    "2016": 11.1,
+    "2017": 9.4,
+    "2018": 9.6,
+    "2019": 9.5,
+    "2020": 12.1,
+    "2021": 9.7,
+    "2022": 9.7,
+    "2023": 8.5,
+    "2024": 8.4
+  },
+  "price_change_2016_percent": {
+    "Abuja": -8.0,
+    "Benin City": -14.0,
+    "Enugu": -12.0,
+    "Ibadan": -13.0,
+    "Kaduna": -16.0,
+    "Kano": -12.0,
+    "Lagos": -8.0,
+    "Port Harcourt": -10.0
+  },
+  "price_change_2020_percent": {
+    "Abuja": -14.0,
+    "Benin City": -18.0,
+    "Enugu": -18.0,
+    "Ibadan": -21.0,
+    "Kaduna": -20.0,
+    "Kano": -20.0,
+    "Lagos": -15.0,
+    "Port Harcourt": -17.0
+  },
+  "price_million_2024": {
+    "Abuja": 84.2,
+    "Benin City": 32.2,
+    "Enugu": 33.2,
+    "Ibadan": 39.4,
+    "Kaduna": 26.7,
+    "Kano": 24.5,
+    "Lagos": 102.6,
+    "Port Harcourt": 50.8
+  },
+  "transactions": 213876,
+  "quarters_in_2015": 5
+}
