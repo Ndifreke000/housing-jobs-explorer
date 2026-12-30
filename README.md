@@ -1,4 +1,4 @@
-# Eight Cities: jobs, house prices and one trap to avoid
+# Housing and Jobs Explorer: one trap to avoid
 
 **All the data here is synthetic.** A script made it for eight Nigerian cities, 2015 to 2024. It shows a method. It says nothing about the real Nigerian housing market, so do not use it for buying, lending or policy.
 
@@ -40,8 +40,8 @@ An earlier version of this page claimed a correlation of -0.72 and gave advice t
 You need Python 3.12.
 
 ```bash
-git clone https://github.com/Ndifreke000/eight-cities.git
-cd eight-cities
+git clone https://github.com/Ndifreke000/housing-jobs-explorer.git
+cd housing-jobs-explorer
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
